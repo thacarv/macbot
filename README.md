@@ -9,10 +9,10 @@ An open-source **AIoT Macintosh-miniature desk companion robot** built on the **
 ```mermaid
 flowchart LR
     subgraph Robot["MacBot Hardware (ESP32-S3-LCD-1.47B)"]
-        Mic["INMP441 I2S Mic<br/>(GPIO 4, 5, 6)"] -->|"16 kHz PCM"| ESP["ESP32-S3R8 + 8MB OPI PSRAM<br/>(Hold-to-Talk & 3MB Ring Buffer)"]
-        Enc["EC11 Rotary Encoder<br/>(GPIO 10, 11, 2)"] --> ESP
-        ESP --> LCD["1.47&quot; IPS ST7789<br/>(Mouth-Synced Expressions & Menu)"]
-        ESP -->|"I2S TX"| Amp["MAX98357A + 3020 8Ω 2W<br/>(GPIO 7, 8, 9 · VBUS/BAT)"]
+        Mic["INMP441 I2S Mic (GPIO 4, 5, 6)"] -->|"16 kHz PCM"| ESP["ESP32-S3R8 + 8MB OPI PSRAM (Hold-to-Talk & 3MB Ring Buffer)"]
+        Enc["EC11 Rotary Encoder (GPIO 10, 11, 2)"] --> ESP
+        ESP --> LCD["1.47-inch IPS ST7789 (Mouth-Synced Expressions & Menu)"]
+        ESP -->|"I2S TX"| Amp["MAX98357A + 3020 8ohm 2W (GPIO 7, 8, 9 - VBUS/BAT)"]
     end
 
     subgraph Hub["Local AIoT Hub Server (macbot_server - FastAPI + SQLite)"]
@@ -24,7 +24,7 @@ flowchart LR
         Feynman["Feynman Curiosity + Contextual Header RAG"] --> DB
     end
 
-    ESP <-->|"Bidirectional Wi-Fi WebSocket<br/>(JSON state + raw 16kHz PCM)"| WS
+    ESP <-->|"Bidirectional Wi-Fi WebSocket (JSON + 16kHz PCM)"| WS
 ```
 
 ---
