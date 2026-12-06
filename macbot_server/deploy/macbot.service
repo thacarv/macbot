@@ -1,0 +1,20 @@
+[Unit]
+Description=MacBot AIoT Hub Server (FastAPI + WebSocket + SQLite + RAG + Piper + Whisper)
+After=network-online.target ollama.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__MACBOT_USER__
+WorkingDirectory=__MACBOT_DIR__
+Environment="OLLAMA_URL=http://127.0.0.1:11434"
+Environment="OLLAMA_MODEL=qwen2.5:7b"
+Environment="OLLAMA_EMBED_MODEL=nomic-embed-text"
+Environment="WS_HOST=0.0.0.0"
+Environment="WS_PORT=8765"
+ExecStart=__MACBOT_DIR__/.venv/bin/python __MACBOT_DIR__/server.py
+Restart=always
+RestartSec=4
+
+[Install]
+WantedBy=multi-user.target

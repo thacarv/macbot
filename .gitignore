@@ -1,0 +1,32 @@
+# Secrets & local Wi-Fi credentials (never commit!)
+macbot_face/secrets.h
+**/secrets.h
+
+# Python virtual environments, caches & local voice models
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+macbot_server/voices/
+*.onnx
+*.onnx.json
+*.bin
+
+# Runtime databases, local study exports & test audio
+macbot_server/data/
+*.db
+*.db-wal
+*.db-shm
+*.wav
+
+# Downloaded Arduino libraries & build outputs
+libraries/
+build/
+*.elf
+*.bin
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+*.log
